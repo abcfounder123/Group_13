@@ -431,4 +431,195 @@ def greater_number(n1, n2):
 
 ------------------------------------------
 
+15. max(lst) (အများဆုံးတန်ဖိုး ရှာခြင်း။)
+
+
+def max(l):
+    m = l[0]
+    for n in l[1:]:
+        m = greater_number(m, n)
+    return m
+    
+
+------------------------------------------
+
+16. min(lst) (အနည်းဆုံးတန်ဖိုး ရှာခြင်း။)
+
+
+def min(l):
+    m = l[0]
+    for n in l[1:]:
+        m = less_number(m, n)
+    return m
+
+
+------------------------------------------
+
+17. find_max_min(lst) အများဆုံးနဲ့ အနည်းဆုံးတန်ဖိုး ရှာခြင်း။
+
+
+def find_max_min(l):
+    return max(l), min(l)
+    
+
+------------------------------------------
+
+"Test"
+
+
+def greater_number(n1, n2):
+    if n1 > n2:
+        return n1
+    else:
+        return n2
+
+
+def less_number(n1, n2):
+    if n1 < n2:
+        return n1
+    else:
+        return n2
+
+
+def max(l):
+    m = l[0]
+    for n in l[1:]:
+        m = greater_number(m, n)
+    return m
+
+
+def min(l):
+    m = l[0]
+    for n in l[1:]:
+        m = less_number(m, n)
+    return m
+
+
+def find_max_min(l):
+    return max(l), min(l) 
+
+
+x = [100, 5, 7, 400, 200, 40, 300, 25]
+m = find_max_min(x)
+print(m)
+
+------------------------------------------
+
+"Wrong example"
+
+
+def find_max_min(l):
+    max = l[0]
+    for n in l[1:]:
+        if n > max:
+            max = n
+
+    min = l[0]
+    for n in l[1:]:
+        if n < min:
+            min = n
+
+    return max, min
+    
+    
+------------------------------------------
+
+18. sum_of_list(lst) (စာရင်းထဲက နံပါတ်တွေကို ပေါင်းခြင်း။)
+
+
+def sum(l):
+    t = 0
+    for n in l:
+        t += n
+    return t
+
+
+------------------------------------------
+
+19. summation
+    => summation of 5 = 1 + 2 + 3 + 4 + 5 = 15
+
+
+def summation(n):
+    t = 1
+    for i in range(2, n + 1):
+        t += i
+    return t
+   
+    
+------------------------------------------
+
+20. factorial(n) (မြှောက်ဖော်ကိန်း)
+    => factorial of 5 = 1 * 2 * 3 * 4 * 5 = 120
+    
+
+def factorial(n):
+    t = 1
+    for i in range(2, n + 1):
+        t *= i
+    return t
+    
+
+------------------------------------------
+
+21. Linear search
+
+
+def linear_search(l, element):
+    for n in l:
+        if n == element:
+            return True
+    return False
+
+
+------------------------------------------
+
+22. Binary search
+
+
+[31, 42, 68, 80, 100, 150, 200]
+
+element = 300
+
+1. m = 80
+2. greater => Right => [100, 150, 200]
+
+1. m = 150
+2. greater => Right => [200]
+
+1. m = 200
+2. greater => Right => []
+
+------------------------------------------ 
+
+[31, 42, 68, 80, 100, 150, 200]
+
+
+greater => right  => [m+1:]
+less    => left   => [:m]
+
+found   =>  stop True
+empty   =>  stop False
+
+------------------------------------------
+
+
+def binary_search(l, element):
+    while len(l) > 0:
+        m = len(l) // 2
+        middle_value = l[m]
+        
+        if element == middle_value:
+            return True
+        elif element > middle_value:
+            l = l[m+1:]
+        elif element < middle_value:
+            l = l[:m]
+
+    return False
+    
+    
+------------------------------------------
+
+
 """
