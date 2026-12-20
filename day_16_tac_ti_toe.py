@@ -1033,7 +1033,6 @@ diagonal2 = board[0][2]['text'] == s and board[1][1]['text'] == s and board[2][0
 #########################################
 
 def check_win():
-
     row0 = board[0][0]['text'] == s and board[0][1]['text'] == s and board[0][2]['text'] == s
     row1 = board[1][0]['text'] == s and board[1][1]['text'] == s and board[1][2]['text'] == s
     row2 = board[2][0]['text'] == s and board[2][1]['text'] == s and board[2][2]['text'] == s
@@ -1071,6 +1070,93 @@ def restart():
         for b in l:
             b['text'] = ''
             
+#########################################
+
+"Test"
+
+
+from tkinter import *
+from tkinter import messagebox
+
+
+s = "X"
+board = [
+    [None, None, None],
+    [None, None, None],
+    [None, None, None],
+]
+
+
+def switch_player():
+    global s
+    if s == "X":
+        s = "O"
+    else:
+        s = "X"
+
+
+def f(event):
+    b = event.widget
+
+    if b['text']:
+        return
+
+    b["text"] = s
+    b.update_idletasks()
+
+    if check_win():
+        show_winner()
+        restart()
+
+    switch_player()
+
+
+def check_win():
+    row0 = board[0][0]['text'] == s and board[0][1]['text'] == s and board[0][2]['text'] == s
+    row1 = board[1][0]['text'] == s and board[1][1]['text'] == s and board[1][2]['text'] == s
+    row2 = board[2][0]['text'] == s and board[2][1]['text'] == s and board[2][2]['text'] == s
+
+    col0 = board[0][0]['text'] == s and board[1][0]['text'] == s and board[2][0]['text'] == s
+    col1 = board[0][1]['text'] == s and board[1][1]['text'] == s and board[2][1]['text'] == s
+    col2 = board[0][2]['text'] == s and board[1][2]['text'] == s and board[2][2]['text'] == s
+
+    diagonal1 = board[0][0]['text'] == s and board[1][1]['text'] == s and board[2][2]['text'] == s
+    diagonal2 = board[0][2]['text'] == s and board[1][1]['text'] == s and board[2][0]['text'] == s
+
+    return row0 or row1 or row2 or col0 or col1 or col2 or diagonal1 or diagonal2
+
+
+def show_winner():
+    m = f"Player {s} win."
+    messagebox.showinfo("Game Over", m)
+
+
+def restart():
+    board[0][0]['text'] = ''
+    board[0][1]['text'] = ''
+    board[0][2]['text'] = ''
+
+    board[1][0]['text'] = ''
+    board[1][1]['text'] = ''
+    board[1][2]['text'] = ''
+
+    board[2][0]['text'] = ''
+    board[2][1]['text'] = ''
+    board[2][2]['text'] = ''
+
+
+x = Tk()
+x.title("Tac Ti Toe")
+
+for row in range(3):
+    for col in range(3):
+        b = Button(x, width=8, height=4, text='', font=('Arial', 30, 'bold'))
+        b.grid(row=row, column=col)
+        b.bind("<Button-1>", f)
+        board[row][col] = b
+
+x.mainloop()
+
 #########################################
 
 
